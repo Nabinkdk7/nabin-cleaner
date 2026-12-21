@@ -42,7 +42,7 @@ object StorageUtils {
         val stat = StatFs(Environment.getDataDirectory().path)
         val total = stat.blockSizeLong * stat.blockCountLong
         val free = stat.blockSizeLong * stat.availableBlocksLong
-        return StorageInfo(total = total, usedBytes = total - free, freeBytes = free)
+        return StorageInfo(totalBytes = total, usedBytes = total - free, freeBytes = free)
     }
 
     fun readablePath(file: File): String = try {

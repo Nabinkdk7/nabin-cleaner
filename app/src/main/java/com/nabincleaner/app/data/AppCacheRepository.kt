@@ -44,7 +44,7 @@ class AppCacheRepository(private val context: Context) {
             val label = runCatching { pm.getApplicationLabel(ai).toString() }.getOrDefault(pkg.packageName)
             val isSystem = (ai.flags and ApplicationInfo.FLAG_SYSTEM) != 0
             if (isSystem) return@mapNotNull null
-            val bytes = runCatching { ssm.queryStatsForPackage(uuid, pkg.packageName, context.user).cacheBytes }
+            val bytes = runCatching { ssm.queryStatsForPackage(uuid, pkg.packageName, Process.myUserHandle()).cacheBytes }
                 .getOrDefault(0L)
             if (bytes <= 0) return@mapNotNull null
             AppCacheInfo(
