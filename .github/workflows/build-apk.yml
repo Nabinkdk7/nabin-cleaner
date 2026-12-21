@@ -31,19 +31,63 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          for attempt in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon && break
+            if [ "$attempt" = "3" ]; then exit 1; fi
+            echo "Attempt $attempt failed (often a transient Maven Central 429) - retrying in 30s"
+            sleep 30
+          done
 
-      - name: Upload APK artifact
+      - name: Package APK into a ZIP (mobile-friendly download)
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/NabinCleaner.apk
+          cat > dist/INSTALL.txt <<'EOF'
+          Nabin Cleaner - install guide
+          =============================
+          1. Unzip this file on your phone (most file managers can do it).
+          2. Tap NabinCleaner.apk.
+          3. If Android asks, allow installing from this source.
+          4. Open Nabin Cleaner and grant the permissions you are comfortable with.
+          EOF
+          cd dist
+          zip -r ../NabinCleaner.zip NabinCleaner.apk INSTALL.txt
+          cd ..
+          ls -la NabinCleaner.zip
+
+      - name: Upload APK + ZIP artifact
         uses: actions/upload-artifact@v4
         with:
-          name: nabin-cleaner-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: nabin-cleaner-apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
+            NabinCleaner.zip
           if-no-files-found: error
 
-      - name: Attach APK to GitHub Release (on version tag)
+      - name: Publish rolling "latest" release (main branch)
+        if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          body: |
+            Automatically built from the latest commit on `main`.
+
+            **Mobile install:** tap `app-debug.apk` below, or download `NabinCleaner.zip` and unzip it first.
+          prerelease: true
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            NabinCleaner.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish version release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: app/build/outputs/apk/debug/app-debug.apk
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            NabinCleaner.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

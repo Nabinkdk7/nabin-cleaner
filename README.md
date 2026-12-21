@@ -41,13 +41,25 @@ The security scanner is an **on-device risk indicator check**: it inspects permi
 - Optional auto-clear limited strictly to this app's own cache.
 - Manual mode available through "Run maintenance now".
 
+## Download on mobile
+
+The easiest way to get Nabin Cleaner on your phone:
+
+1. Open **[Latest build](https://github.com/Nabinkdk7/nabin-cleaner/releases/tag/latest)** on your phone.
+2. Tap **`app-debug.apk`** to download and install it.
+   - Prefer a ZIP? Download **`NabinCleaner.zip`**, unzip it with your file manager, then tap `NabinCleaner.apk` inside.
+3. If Android asks, allow installing from this source (GitHub) for that one install.
+
+All releases: <https://github.com/Nabinkdk7/nabin-cleaner/releases> - CI artifacts: <https://github.com/Nabinkdk7/nabin-cleaner/actions>
+
 ## Distribution
 
 GitHub Actions workflow: `.github/workflows/build-apk.yml`
 
-- Builds a debug APK on push to `main`/`master`, version tags `v*`, and manual dispatch.
-- Uploads the APK as a GitHub Actions artifact.
-- On a version tag, attaches the APK to the GitHub Release so users can download it directly.
+- Builds a debug APK on push to `main`/`master`, version tags `v*`, and manual dispatch (with automatic retry if Maven Central briefly rate-limits the runner).
+- Packages the APK + install guide into `NabinCleaner.zip` and uploads both as GitHub Actions artifacts.
+- On every push to `main`, updates the rolling **"Latest build"** release with the APK and ZIP, so mobile users always have a direct download link.
+- On a version tag, attaches the APK and ZIP to that GitHub Release.
 
 ## Build locally
 
