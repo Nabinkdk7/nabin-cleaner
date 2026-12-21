@@ -46,7 +46,7 @@ The security scanner is an **on-device risk indicator check**: it inspects permi
 The easiest way to get Nabin Cleaner on your phone:
 
 1. Open **[Latest build](https://github.com/Nabinkdk7/nabin-cleaner/releases/tag/latest)** on your phone.
-2. Tap **`app-debug.apk`** to download and install it.
+2. Tap **`NabinCleaner.apk`** to download and install it.
    - Prefer a ZIP? Download **`NabinCleaner.zip`**, unzip it with your file manager, then tap `NabinCleaner.apk` inside.
 3. If Android asks, allow installing from this source (GitHub) for that one install.
 
