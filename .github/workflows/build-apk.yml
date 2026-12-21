@@ -52,7 +52,7 @@ jobs:
           4. Open Nabin Cleaner and grant the permissions you are comfortable with.
           EOF
           cd dist
-          zip -r ../NabinCleaner.zip NabinCleaner.apk INSTALL.txt
+          "$JAVA_HOME/bin/jar" cfM ../NabinCleaner.zip NabinCleaner.apk INSTALL.txt
           cd ..
           ls -la NabinCleaner.zip
 
