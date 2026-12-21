@@ -1,0 +1,45 @@
+﻿<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Shield body -->
+    <path
+        android:fillColor="#2EFFFFFF"
+        android:pathData="M54,24 L72,31 L72,52 C72,66 64,74 54,80 C44,74 36,66 36,52 L36,31 Z" />
+
+    <!-- Shield outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineJoin="round"
+        android:pathData="M54,24 L72,31 L72,52 C72,66 64,74 54,80 C44,74 36,66 36,52 L36,31 Z" />
+
+    <!-- Check mark -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M45,54 L51,60 L64,45" />
+
+    <!-- Cleaning swoosh -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:pathData="M30,78 C36,72 44,72 50,78 C56,84 64,84 70,78" />
+
+    <!-- Swoosh arrow -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="2.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M66,74 L70,78 L66,82" />
+</vector>
