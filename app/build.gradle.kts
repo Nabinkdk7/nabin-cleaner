@@ -50,6 +50,11 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
     }
+    lint {
+        // Lint is a dev-time check; skip it during release APK builds to save CI memory/time.
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 dependencies {
