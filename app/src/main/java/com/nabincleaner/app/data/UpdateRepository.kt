@@ -28,7 +28,7 @@ class UpdateRepository {
                 val version = parseVersion(release.tag.removePrefix("v")) ?: return@mapNotNull null
                 Triple(version, release, release.tag.removePrefix("v"))
             }
-            .maxByOrNull { it.first }
+            .maxWithOrNull(Comparator { a, b -> compareVersions(a.first, b.first) })
             ?: return@withContext null
 
         if (compareVersions(newest.first, current) > 0) {
