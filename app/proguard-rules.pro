@@ -4,6 +4,11 @@
 }
 -keep class com.nabincleaner.app.worker.BootReceiver { *; }
 
+# ViewModels are created reflectively by the ViewModel factory.
+-keepclassmembers class * extends androidx.lifecycle.ViewModel {
+    <init>(...);
+}
+
 # WorkManager
 -keep class * extends androidx.work.ListenableWorker { *; }
 -dontwarn androidx.work.**

@@ -56,7 +56,7 @@ All releases: <https://github.com/Nabinkdk7/nabin-cleaner/releases> - CI artifac
 
 GitHub Actions workflow: `.github/workflows/build-apk.yml`
 
-- Builds a debug APK on push to `main`/`master`, version tags `v*`, and manual dispatch (with automatic retry if Maven Central briefly rate-limits the runner).
+- Builds a minified release APK (R8) on push to `main`/`master`, version tags `v*`, and manual dispatch (with automatic retry if a dependency repo briefly rate-limits the runner).
 - Packages the APK + install guide into `NabinCleaner.zip` and uploads both as GitHub Actions artifacts.
 - On every push to `main`, updates the rolling **"Latest build"** release with the APK and ZIP, so mobile users always have a direct download link.
 - On a version tag, attaches the APK and ZIP to that GitHub Release.
@@ -69,11 +69,13 @@ Requirements:
 - Android Studio Ladybug or newer (recommended)
 
 ```bash
-cd nabin-cleaner
-./gradlew assembleDebug
+./gradlew assembleRelease   # installable APK (debug-key signed in CI)
+./gradlew assembleDebug     # faster local debug build
 ```
 
-APK output: `nabin-cleaner/app/build/outputs/apk/debug/app-debug.apk`
+APK output: `app/build/outputs/apk/release/app-release.apk`
+
+> The release APK is signed with the standard Android debug key so CI can build installable APKs without storing signing secrets. For a store release, configure your own keystore.
 
 ## Project structure
 

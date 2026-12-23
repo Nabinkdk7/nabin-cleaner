@@ -30,10 +30,10 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build debug APK
+      - name: Build release APK (minified)
         run: |
           for attempt in 1 2 3; do
-            ./gradlew assembleDebug --no-daemon && break
+            ./gradlew assembleRelease --no-daemon && break
             if [ "$attempt" = "3" ]; then exit 1; fi
             echo "Attempt $attempt failed (often a transient Maven Central 429) - retrying in 30s"
             sleep 30
@@ -42,7 +42,7 @@ jobs:
       - name: Package APK into a ZIP (mobile-friendly download)
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/debug/app-debug.apk dist/NabinCleaner.apk
+          cp app/build/outputs/apk/release/app-release.apk dist/NabinCleaner.apk
           cat > dist/INSTALL.txt <<'EOF'
           Nabin Cleaner - install guide
           =============================
@@ -55,7 +55,7 @@ jobs:
           "$JAVA_HOME/bin/jar" cfM ../NabinCleaner.zip NabinCleaner.apk INSTALL.txt
           cd ..
           # Friendly top-level APK name for direct downloads
-          cp app/build/outputs/apk/debug/app-debug.apk NabinCleaner.apk
+          cp app/build/outputs/apk/release/app-release.apk NabinCleaner.apk
           ls -la NabinCleaner.apk NabinCleaner.zip
 
       - name: Upload APK + ZIP artifact
