@@ -1,4 +1,4 @@
-﻿# Keep entry points that Android / libraries instantiate via reflection.
+# Keep entry points that Android / libraries instantiate via reflection.
 -keep class com.nabincleaner.app.worker.MaintenanceWorker {
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }

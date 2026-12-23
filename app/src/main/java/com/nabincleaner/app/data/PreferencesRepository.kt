@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.data
+package com.nabincleaner.app.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey

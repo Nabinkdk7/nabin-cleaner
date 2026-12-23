@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.worker
+package com.nabincleaner.app.worker
 
 import android.content.Context
 import androidx.work.Constraints

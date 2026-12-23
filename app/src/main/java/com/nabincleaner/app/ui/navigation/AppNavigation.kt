@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.navigation
+package com.nabincleaner.app.ui.navigation
 
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult

@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.util
+package com.nabincleaner.app.util
 
 import android.content.Context
 import android.os.Environment

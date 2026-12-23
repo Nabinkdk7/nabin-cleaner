@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.data
+package com.nabincleaner.app.data
 
 enum class CleanCategory(val label: String) {
     APP_CACHE("App cache"),

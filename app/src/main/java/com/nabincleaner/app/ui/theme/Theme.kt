@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.theme
+package com.nabincleaner.app.ui.theme
 
 import android.app.Activity
 import androidx.compose.material3.MaterialTheme

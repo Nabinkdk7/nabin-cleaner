@@ -1,4 +1,4 @@
-﻿pluginManagement {
+pluginManagement {
     repositories {
         google()
         // Public mirror of Maven Central - avoids transient 429 rate limits on CI

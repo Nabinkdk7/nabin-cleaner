@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.worker
+package com.nabincleaner.app.worker
 
 import android.Manifest
 import android.app.PendingIntent

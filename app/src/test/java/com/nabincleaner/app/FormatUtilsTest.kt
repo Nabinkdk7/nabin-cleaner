@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app
+package com.nabincleaner.app
 
 import com.nabincleaner.app.util.FormatUtils
 import com.nabincleaner.app.util.StorageUtils

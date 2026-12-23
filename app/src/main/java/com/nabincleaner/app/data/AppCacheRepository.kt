@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.data
+package com.nabincleaner.app.data
 
 import android.app.AppOpsManager
 import android.app.usage.StorageStatsManager

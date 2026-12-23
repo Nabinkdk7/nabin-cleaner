@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.components
+package com.nabincleaner.app.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState

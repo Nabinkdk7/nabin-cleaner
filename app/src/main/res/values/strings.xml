@@ -1,4 +1,4 @@
-﻿<resources>
+<resources>
     <string name="app_name">Nabin Cleaner</string>
     <string name="app_tagline">Clean. Secure. Optimized.</string>
     <string name="notification_channel_maintenance">Maintenance reminders</string>

@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.screens
+package com.nabincleaner.app.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager

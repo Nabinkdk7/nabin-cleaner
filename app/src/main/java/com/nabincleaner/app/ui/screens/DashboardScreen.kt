@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.screens
+package com.nabincleaner.app.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn

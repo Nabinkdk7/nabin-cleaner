@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui
+package com.nabincleaner.app.ui
 
 import android.app.Application
 import android.net.Uri

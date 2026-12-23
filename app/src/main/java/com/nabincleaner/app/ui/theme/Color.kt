@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app.ui.theme
+package com.nabincleaner.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

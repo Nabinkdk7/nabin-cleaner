@@ -1,4 +1,4 @@
-﻿package com.nabincleaner.app
+package com.nabincleaner.app
 
 import android.app.Application
 import android.app.NotificationChannel
