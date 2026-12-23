@@ -66,7 +66,9 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
+    implementation("androidx.compose.material:material-icons-core")
+    // Only the icons this app uses (subset of material-icons-extended, Apache-2.0)
+    implementation(files("libs/material-icons-subset.jar"))
     implementation("androidx.navigation:navigation-compose:2.8.5")
 
     implementation("androidx.datastore:datastore-preferences:1.1.1")
