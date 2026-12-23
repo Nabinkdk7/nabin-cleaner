@@ -30,14 +30,14 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build release APK (minified)
+      - name: Diagnose compile classpath
         run: |
-          for attempt in 1 2 3; do
-            ./gradlew assembleRelease --no-daemon && break
-            if [ "$attempt" = "3" ]; then exit 1; fi
-            echo "Attempt $attempt failed (often a transient Maven Central 429) - retrying in 30s"
-            sleep 30
-          done
+          ls -la app/libs || true
+          unzip -l app/libs/material-icons-subset.jar | head -8 || true
+          ./gradlew :app:dependencies --configuration releaseCompileClasspath --no-daemon | grep -iE "icons|subset" || true
+
+      - name: Build release APK (minified)
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Package APK into a ZIP (mobile-friendly download)
         run: |
