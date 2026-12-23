@@ -56,18 +56,21 @@ class UpdateRepository {
         conn.setRequestProperty("Accept", "application/vnd.github+json")
         conn.setRequestProperty("User-Agent", "NabinCleaner")
         try {
-            if (conn.responseCode != 200) return null
-            val text = conn.inputStream.bufferedReader().use { it.readText() }
-            val arr = JSONArray(text)
-            (0 until arr.length()).map { i ->
-                val o = arr.getJSONObject(i)
-                Release(
-                    tag = o.optString("tag_name"),
-                    htmlUrl = o.optString("html_url"),
-                    body = o.optString("body"),
-                    draft = o.optBoolean("draft"),
-                    prerelease = o.optBoolean("prerelease")
-                )
+            if (conn.responseCode == 200) {
+                val text = conn.inputStream.bufferedReader().use { it.readText() }
+                val arr = JSONArray(text)
+                (0 until arr.length()).map { i ->
+                    val o = arr.getJSONObject(i)
+                    Release(
+                        tag = o.optString("tag_name"),
+                        htmlUrl = o.optString("html_url"),
+                        body = o.optString("body"),
+                        draft = o.optBoolean("draft"),
+                        prerelease = o.optBoolean("prerelease")
+                    )
+                }
+            } else {
+                null
             }
         } finally {
             conn.disconnect()
