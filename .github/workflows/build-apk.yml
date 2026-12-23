@@ -30,33 +30,6 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Diagnose compile classpath
-        run: |
-          ./gradlew :app:dependencies --configuration releaseCompileClasspath --no-daemon > /tmp/deps.txt 2>&1 || true
-          echo "===== deps report: lines matching subset/file/unspecified ====="
-          grep -n -i -E "subset|unspecified|\.jar" /tmp/deps.txt | head -20 || true
-          echo "===== deps report tail ====="
-          tail -25 /tmp/deps.txt
-          cat > /tmp/cp.gradle <<'EOF'
-          allprojects {
-              tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                  doFirst {
-                      println "===KOTLIN_CP_START==="
-                      def cp = null
-                      try { cp = libraries } catch (Throwable ignored) {}
-                      if (cp == null) { try { cp = classpath } catch (Throwable ignored) {} }
-                      if (cp != null) { cp.getFiles().each { println it } } else { println "UNAVAILABLE" }
-                      println "===KOTLIN_CP_END==="
-                  }
-              }
-          }
-          EOF
-          ./gradlew :app:compileReleaseKotlin -I /tmp/cp.gradle --no-daemon > /tmp/compile.txt 2>&1 || true
-          echo "===== kotlin compile classpath ====="
-          sed -n '/===KOTLIN_CP_START===/,/===KOTLIN_CP_END===/p' /tmp/compile.txt | head -80 || true
-          echo "===== compile tail ====="
-          tail -15 /tmp/compile.txt
-
       - name: Build release APK (minified)
         run: ./gradlew assembleRelease --no-daemon
 
