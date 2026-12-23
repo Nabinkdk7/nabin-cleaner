@@ -32,11 +32,14 @@ import java.util.Locale
 @Composable
 fun DashboardScreen(
     state: DashboardUiState,
+    update: com.nabincleaner.app.data.UpdateInfo?,
     onQuickScan: () -> Unit,
     onOpenCleaner: () -> Unit,
     onOpenSecurity: () -> Unit,
     onOpenOptimizer: () -> Unit,
-    onOpenPrivacy: () -> Unit
+    onOpenPrivacy: () -> Unit,
+    onDownloadUpdate: () -> Unit,
+    onDismissUpdate: () -> Unit
 ) {
     val scroll = rememberScrollState()
     Column(
@@ -53,6 +56,11 @@ fun DashboardScreen(
         Spacer(Modifier.height(20.dp))
 
         HeroCard(state = state, onQuickScan = onQuickScan, onOpenCleaner = onOpenCleaner)
+
+        if (update != null) {
+            Spacer(Modifier.height(14.dp))
+            UpdateBanner(version = update.versionName, onDownload = onDownloadUpdate, onDismiss = onDismissUpdate)
+        }
 
         Spacer(Modifier.height(20.dp))
         SectionTitle("Device status", "Live information from your device")
@@ -170,6 +178,32 @@ private fun HeroCard(state: DashboardUiState, onQuickScan: () -> Unit, onOpenCle
                 ) {
                     Text("Review", fontWeight = FontWeight.SemiBold)
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateBanner(version: String, onDownload: () -> Unit, onDismiss: () -> Unit) {
+    Surface(shape = RoundedCornerShape(18.dp), color = BlueSoft) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(start = 14.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier.size(40.dp).clip(RoundedCornerShape(12.dp)).background(BluePrimary),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.Refresh, contentDescription = null, tint = Color.White, modifier = Modifier.size(20.dp))
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text("Update available", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+                Text("Nabin Cleaner $version is ready to install.", style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+            }
+            TextButton(onClick = onDownload) { Text("Get", fontWeight = FontWeight.SemiBold) }
+            IconButton(onClick = onDismiss) {
+                Icon(Icons.Rounded.Close, contentDescription = "Dismiss", tint = TextTertiary, modifier = Modifier.size(18.dp))
             }
         }
     }

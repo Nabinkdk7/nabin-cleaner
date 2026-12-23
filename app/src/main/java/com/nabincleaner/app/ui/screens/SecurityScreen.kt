@@ -86,7 +86,7 @@ private fun SecurityList(
                     Spacer(Modifier.height(8.dp))
                     Text(state.progress.ifBlank { "Scanning…" }, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
                 } else {
-                    PrimaryActionButton("Run security scan", onClick = onScan, icon = Icons.Rounded.Shield)
+                    PrimaryActionButton("Run security scan", onClick = onScan, modifier = Modifier.fillMaxWidth(), icon = Icons.Rounded.Shield)
                 }
                 Spacer(Modifier.height(10.dp))
                 Text(

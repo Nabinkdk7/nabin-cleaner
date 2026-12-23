@@ -40,6 +40,7 @@ fun AppNavigation(viewModel: MainViewModel = viewModel()) {
     val security by viewModel.securityState.collectAsState()
     val appCache by viewModel.appCacheState.collectAsState()
     val grantedFolders by viewModel.grantedFolders.collectAsState()
+    val updateState by viewModel.updateState.collectAsState()
     val autoMaintenance by viewModel.autoMaintenance.collectAsState()
     val autoCleanCache by viewModel.autoCleanCache.collectAsState()
     val remindersEnabled by viewModel.remindersEnabled.collectAsState()
@@ -72,11 +73,22 @@ fun AppNavigation(viewModel: MainViewModel = viewModel()) {
                 LaunchedEffect(Unit) { viewModel.refreshDashboard() }
                 DashboardScreen(
                     state = dashboard,
+                    update = if (updateState.dismissed) null else updateState.update,
                     onQuickScan = { viewModel.quickScan() },
                     onOpenCleaner = { nav.navigate(Routes.CLEANER) },
                     onOpenSecurity = { nav.navigate(Routes.SECURITY) },
                     onOpenOptimizer = { nav.navigate(Routes.OPTIMIZER) },
-                    onOpenPrivacy = { nav.navigate(Routes.PRIVACY) }
+                    onOpenPrivacy = { nav.navigate(Routes.PRIVACY) },
+                    onDownloadUpdate = {
+                        updateState.update?.let { info ->
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, android.net.Uri.parse(info.releaseUrl))
+                                )
+                            }
+                        }
+                    },
+                    onDismissUpdate = { viewModel.dismissUpdate() }
                 )
             }
 

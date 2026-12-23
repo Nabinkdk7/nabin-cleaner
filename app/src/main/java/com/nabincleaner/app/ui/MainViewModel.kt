@@ -6,6 +6,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.nabincleaner.app.data.*
 import com.nabincleaner.app.util.FormatUtils
+import com.nabincleaner.app.util.UpdateNotifier
 import com.nabincleaner.app.worker.MaintenanceScheduler
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.*
@@ -61,6 +62,12 @@ data class AppCacheUiState(
     val error: String? = null
 )
 
+data class UpdateUiState(
+    val checking: Boolean = false,
+    val update: UpdateInfo? = null,
+    val dismissed: Boolean = false
+)
+
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val cleaner = CleanerRepository(app)
     private val security = SecurityScanner(app)
@@ -68,6 +75,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val prefs = PreferencesRepository(app)
     private val appCaches = AppCacheRepository(app)
     private val safFiles = SafFileRepository(app)
+    private val updates = UpdateRepository()
 
     private val _dashboard = MutableStateFlow(DashboardUiState())
     val dashboard: StateFlow<DashboardUiState> = _dashboard.asStateFlow()
@@ -90,6 +98,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val _grantedFolders = MutableStateFlow<List<Uri>>(emptyList())
     val grantedFolders: StateFlow<List<Uri>> = _grantedFolders.asStateFlow()
 
+    private val _update = MutableStateFlow(UpdateUiState())
+    val updateState: StateFlow<UpdateUiState> = _update.asStateFlow()
+
     val autoMaintenance = prefs.autoMaintenance.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
     val autoCleanCache = prefs.autoCleanCache.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)
     val remindersEnabled = prefs.remindersEnabled.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
@@ -103,6 +114,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         refreshDashboard()
         observePrefs()
         loadGrantedFolders()
+        checkForUpdate(notify = true)
+    }
+
+    /** Checks GitHub releases for a newer version; optionally notifies once per version. */
+    fun checkForUpdate(notify: Boolean = false) {
+        if (_update.value.checking) return
+        viewModelScope.launch {
+            _update.update { it.copy(checking = true) }
+            val info = runCatching { updates.checkForUpdate() }.getOrNull()
+            _update.update { it.copy(checking = false, update = info, dismissed = false) }
+            if (notify && info != null) {
+                val alreadyNotified = runCatching { prefs.lastNotifiedVersion.first() }.getOrDefault("")
+                if (alreadyNotified != info.versionName) {
+                    UpdateNotifier.notify(getApplication(), info)
+                    prefs.setLastNotifiedVersion(info.versionName)
+                }
+            }
+        }
+    }
+
+    fun dismissUpdate() {
+        _update.update { it.copy(dismissed = true) }
     }
 
     private fun observePrefs() {

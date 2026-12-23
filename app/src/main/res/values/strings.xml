@@ -3,4 +3,6 @@
     <string name="app_tagline">Clean. Secure. Optimized.</string>
     <string name="notification_channel_maintenance">Maintenance reminders</string>
     <string name="notification_channel_maintenance_desc">Scheduled scan results and maintenance reminders</string>
+    <string name="notification_channel_updates">App updates</string>
+    <string name="notification_channel_updates_desc">Notifies you when a new Nabin Cleaner version is available</string>
 </resources>

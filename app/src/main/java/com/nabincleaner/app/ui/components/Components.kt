@@ -76,24 +76,36 @@ fun PrimaryActionButton(
     enabled: Boolean = true,
     icon: ImageVector? = null
 ) {
+    val shape = RoundedCornerShape(16.dp)
+    val brush = if (enabled) {
+        Brush.linearGradient(listOf(Color(0xFF3B82F6), BlueDeep))
+    } else {
+        Brush.linearGradient(listOf(BlueMuted, BlueMuted))
+    }
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier.height(52.dp),
-        shape = RoundedCornerShape(14.dp),
+        modifier = modifier.height(52.dp).background(brush, shape),
+        shape = shape,
         colors = ButtonDefaults.buttonColors(
-            containerColor = BluePrimary,
+            containerColor = Color.Transparent,
             contentColor = Color.White,
-            disabledContainerColor = BlueMuted,
+            disabledContainerColor = Color.Transparent,
             disabledContentColor = TextTertiary
         ),
-        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 2.dp)
+        elevation = ButtonDefaults.buttonElevation(defaultElevation = 0.dp, pressedElevation = 0.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp)
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = LocalContentColor.current)
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
+        Text(
+            text,
+            color = if (enabled) Color.White else TextTertiary,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 15.sp
+        )
     }
 }
 
