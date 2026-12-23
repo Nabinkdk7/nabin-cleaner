@@ -32,9 +32,19 @@ jobs:
 
       - name: Diagnose compile classpath
         run: |
-          ls -la app/libs || true
-          unzip -l app/libs/material-icons-subset.jar | head -8 || true
-          ./gradlew :app:dependencies --configuration releaseCompileClasspath --no-daemon | grep -iE "icons|subset" || true
+          cat > /tmp/cp.gradle <<'EOF'
+          allprojects {
+              tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+                  doFirst {
+                      def cp = null
+                      try { cp = libraries } catch (Exception ignored) {}
+                      if (cp == null) { try { cp = classpath } catch (Exception ignored) {} }
+                      if (cp != null) { cp.getFiles().each { println "KOTLIN_CP=" + it } } else { println "KOTLIN_CP=UNAVAILABLE" }
+                  }
+              }
+          }
+          EOF
+          ./gradlew :app:compileReleaseKotlin -I /tmp/cp.gradle --no-daemon 2>&1 | grep -E "KOTLIN_CP=|material-icons" | head -60 || true
 
       - name: Build release APK (minified)
         run: ./gradlew assembleRelease --no-daemon
